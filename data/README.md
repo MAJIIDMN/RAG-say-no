@@ -2,7 +2,6 @@
 
 | Folder | Contents | Committed |
 |---|---|---|
-| `data/toy/` | Fictional docs for a library called "Quokka" (3 pages) for tests and CI | yes |
 | `data/raw/fastapi/` | Sparse clone of the FastAPI repo at the pinned commit | no |
 | `data/processed/fastapi/` | Preprocessed Markdown read by `ragkit ingest` | no |
 
