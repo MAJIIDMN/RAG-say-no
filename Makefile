@@ -2,14 +2,14 @@
 unexport PYTHONPATH
 # --no-sync: keep whichever extras `make setup` / `make setup-ml` installed.
 RUN := uv run --no-sync
-CONFIG ?= configs/toy.yaml
-EVALSET ?= evals/datasets/toy.jsonl
+CONFIG ?= configs/experiments/E001_baseline.yaml
+EVALSET ?= evals/datasets/fastapi.jsonl
 SPLIT ?= test
 ABLATION_SET ?= evals/datasets/fastapi.jsonl
 
-.PHONY: setup setup-ml hooks test test-slow lint format data ingest eval tune ablation report serve
+.PHONY: setup setup-ml hooks test lint format data ingest eval tune ablation report serve
 
-setup:            ## core + LLM SDKs + plotting + API + dev tools; enough for tests and the offline baseline
+setup:            ## ragkit + LLM SDKs + plotting + API + dev tools; enough for tests and E001
 	uv sync --extra llm --extra evals --extra api
 	@test -f .env || cp .env.example .env
 
@@ -23,21 +23,18 @@ hooks:
 test:
 	$(RUN) pytest
 
-test-slow:        ## real embedding/reranker models (needs setup-ml, downloads ~200 MB once)
-	RAGKIT_SLOW=1 $(RUN) pytest tests/integration
-
 lint:
-	$(RUN) ruff check src tests scripts
-	$(RUN) ruff format --check src tests scripts
+	$(RUN) ruff check tests scripts
+	$(RUN) ruff format --check tests scripts
 
 format:
-	$(RUN) ruff check --fix src tests scripts
-	$(RUN) ruff format src tests scripts
+	$(RUN) ruff check --fix tests scripts
+	$(RUN) ruff format tests scripts
 
 data:             ## clone FastAPI docs at the pinned commit into data/raw and preprocess to data/processed
 	$(RUN) python scripts/prepare_fastapi_docs.py
 
-ingest:           ## build the index for CONFIG (default: offline toy)
+ingest:           ## build the index for CONFIG (needs make data)
 	$(RUN) ragkit ingest -c $(CONFIG)
 
 eval: ingest      ## run EVALSET/SPLIT through CONFIG and write runs/<stamp>_<name>_<split>/

@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-SCRIPT = Path(__file__).parents[2] / "scripts" / "prepare_fastapi_docs.py"
+SCRIPT = Path(__file__).parents[1] / "scripts" / "prepare_fastapi_docs.py"
 spec = importlib.util.spec_from_file_location("prepare_fastapi_docs", SCRIPT)
 prep = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(prep)

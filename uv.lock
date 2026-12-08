@@ -1824,8 +1824,59 @@ wheels = [
 
 [[package]]
 name = "rag-say-no"
-version = "0.1.0"
-source = { editable = "." }
+version = "0.2.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "ragkit" },
+]
+
+[package.optional-dependencies]
+api = [
+    { name = "ragkit", extra = ["api"] },
+]
+evals = [
+    { name = "ragkit", extra = ["evals"] },
+]
+llm = [
+    { name = "ragkit", extra = ["llm"] },
+]
+ml = [
+    { name = "ragkit", extra = ["ml"] },
+    { name = "torch", version = "2.15.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform == 'darwin'" },
+    { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform != 'darwin'" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "pre-commit" },
+    { name = "pytest" },
+    { name = "pytest-cov" },
+    { name = "ruff" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "ragkit", git = "https://github.com/MAJIIDMN/ragkit?tag=v0.2.0" },
+    { name = "ragkit", extras = ["api"], marker = "extra == 'api'", git = "https://github.com/MAJIIDMN/ragkit?tag=v0.2.0" },
+    { name = "ragkit", extras = ["evals"], marker = "extra == 'evals'", git = "https://github.com/MAJIIDMN/ragkit?tag=v0.2.0" },
+    { name = "ragkit", extras = ["llm"], marker = "extra == 'llm'", git = "https://github.com/MAJIIDMN/ragkit?tag=v0.2.0" },
+    { name = "ragkit", extras = ["ml"], marker = "extra == 'ml'", git = "https://github.com/MAJIIDMN/ragkit?tag=v0.2.0" },
+    { name = "torch", marker = "extra == 'ml'", specifier = ">=2.3", index = "https://download.pytorch.org/whl/cpu" },
+]
+provides-extras = ["ml", "llm", "evals", "api"]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "pre-commit", specifier = ">=4.7.0" },
+    { name = "pytest", specifier = ">=8" },
+    { name = "pytest-cov", specifier = ">=5" },
+    { name = "ruff", specifier = ">=0.6" },
+]
+
+[[package]]
+name = "ragkit"
+version = "0.2.0"
+source = { git = "https://github.com/MAJIIDMN/ragkit?tag=v0.2.0#fb0332b31604987d26953b812e0bc40d5b65c94c" }
 dependencies = [
     { name = "bm25s" },
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
@@ -1853,41 +1904,6 @@ ml = [
     { name = "sentence-transformers" },
     { name = "torch", version = "2.15.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform == 'darwin'" },
     { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform != 'darwin'" },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "pre-commit" },
-    { name = "pytest" },
-    { name = "pytest-cov" },
-    { name = "ruff" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "anthropic", marker = "extra == 'llm'", specifier = ">=2.8.0" },
-    { name = "bm25s", specifier = ">=0.3.16" },
-    { name = "fastapi", marker = "extra == 'api'", specifier = ">=0.115" },
-    { name = "matplotlib", marker = "extra == 'evals'", specifier = ">=3.9" },
-    { name = "numpy", specifier = ">=2.4.6" },
-    { name = "openai", marker = "extra == 'llm'", specifier = ">=3.50.0" },
-    { name = "pydantic", specifier = ">=2.14.3" },
-    { name = "pydantic-settings", specifier = ">=2.16.3" },
-    { name = "python-dotenv", specifier = ">=1.2.4" },
-    { name = "pyyaml", specifier = ">=6.0.3" },
-    { name = "sentence-transformers", marker = "extra == 'ml'", specifier = ">=3.0" },
-    { name = "torch", marker = "extra == 'ml'", specifier = ">=2.3", index = "https://download.pytorch.org/whl/cpu" },
-    { name = "typer", specifier = ">=0.15" },
-    { name = "uvicorn", marker = "extra == 'api'", specifier = ">=0.30" },
-]
-provides-extras = ["ml", "llm", "evals", "api"]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "pre-commit", specifier = ">=4.7.0" },
-    { name = "pytest", specifier = ">=8" },
-    { name = "pytest-cov", specifier = ">=5" },
-    { name = "ruff", specifier = ">=0.6" },
 ]
 
 [[package]]

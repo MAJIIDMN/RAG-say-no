@@ -1,31 +1,20 @@
 [project]
 name = "rag-say-no"
-version = "0.1.0"
+version = "0.2.0"
 description = "Grounded RAG that cites every claim and abstains when the documents do not support an answer."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"
-dependencies = [
-    "bm25s>=0.3.16",
-    "numpy>=2.4.6",
-    "pydantic>=2.14.3",
-    "pydantic-settings>=2.16.3",
-    "python-dotenv>=1.2.4",
-    "pyyaml>=6.0.3",
-    "typer>=0.15",
-]
+dependencies = ["ragkit"]
 
 [project.optional-dependencies]
-ml = ["sentence-transformers>=3.0", "torch>=2.3"]
-llm = [
-    "anthropic>=2.8.0",
-    "openai>=3.50.0",
-]
-evals = ["matplotlib>=3.9"]
-api = ["fastapi>=0.115", "uvicorn>=0.30"]
+ml = ["ragkit[ml]", "torch>=2.3"]
+llm = ["ragkit[llm]"]
+evals = ["ragkit[evals]"]
+api = ["ragkit[api]"]
 
-[project.scripts]
-ragkit = "ragkit.cli:app"
+[project.urls]
+Repository = "https://github.com/MAJIIDMN/RAG-say-no"
 
 [dependency-groups]
 dev = [
@@ -35,15 +24,14 @@ dev = [
     "ruff>=0.6",
 ]
 
-[build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+[tool.uv]
+# Configs, data scripts and results only; the code is ragkit.
+package = false
 
-[tool.hatch.build.targets.wheel]
-packages = ["src/ragkit"]
-
-# CPU-only torch: avoids multi-GB CUDA wheels on machines without a GPU.
 [tool.uv.sources]
+ragkit = { git = "https://github.com/MAJIIDMN/ragkit", tag = "v0.2.0" }
+# CPU-only torch: avoids multi-GB CUDA wheels on machines without a GPU. uv applies sources to
+# direct dependencies only, so the ml extra lists torch itself.
 torch = [{ index = "pytorch-cpu" }]
 
 [[tool.uv.index]]
